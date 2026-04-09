@@ -1,0 +1,3 @@
+C:/trade-app/backend/build/CMakeFiles/trade-app.dir
+C:/trade-app/backend/build/CMakeFiles/edit_cache.dir
+C:/trade-app/backend/build/CMakeFiles/rebuild_cache.dir

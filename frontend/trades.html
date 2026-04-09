@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Trades</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Trade App</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="trades.html">Trades</a>
+    </nav>
+    <div class="container">
+        <h2>Add Trade</h2>
+        <input id="symbol" placeholder="Symbol (e.g. AAPL)" />
+        <select id="type">
+            <option value="buy">Buy</option>
+            <option value="sell">Sell</option>
+        </select>
+        <input id="quantity" placeholder="Quantity" type="number" />
+        <input id="price" placeholder="Price" type="number" />
+        <button onclick="submitTrade()">Add Trade</button>
+
+        <h2>All Trades</h2>
+        <div id="trades-list">Loading...</div>
+    </div>
+    <script src="api.js"></script>
+</body>
+</html>
