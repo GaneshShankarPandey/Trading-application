@@ -1,30 +1,72 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
-    <title>Trades</title>
+    <title>Trade App</title>
     <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
-    <h1>Trade App</h1>
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="trades.html">Trades</a>
+    <nav class="navbar">
+        <div class="nav-brand">📈 TradeApp</div>
+        <div class="nav-links">
+            <a href="index.html">Dashboard</a>
+            <a href="trades.html" class="active">Trade</a>
+            <a href="history.html">History</a>
+        </div>
+        <button class="theme-toggle" onclick="toggleTheme()">🌙 Dark</button>
     </nav>
-    <div class="container">
-        <h2>Add Trade</h2>
-        <input id="symbol" placeholder="Symbol (e.g. AAPL)" />
-        <select id="type">
-            <option value="buy">Buy</option>
-            <option value="sell">Sell</option>
-        </select>
-        <input id="quantity" placeholder="Quantity" type="number" />
-        <input id="price" placeholder="Price" type="number" />
-        <button onclick="submitTrade()">Add Trade</button>
 
-        <h2>All Trades</h2>
-        <div id="trades-list">Loading...</div>
+    <div class="container">
+        <div class="wallet-card">
+            <div class="wallet-info">
+                <span class="wallet-label">💰 Wallet Balance</span>
+                <span class="wallet-amount" id="balance">Loading...</span>
+            </div>
+            <div class="add-money-row">
+                <input type="number" id="add-amount" placeholder="Amount to add" />
+                <button class="btn-success" onclick="addMoney()">+ Add Money</button>
+            </div>
+        </div>
+
+        <div class="cards-grid">
+            <div class="card">
+                <h2>Place Trade</h2>
+                <input id="symbol" placeholder="Symbol (e.g. AAPL)" />
+                <select id="type">
+                    <option value="buy">Buy</option>
+                    <option value="sell">Sell</option>
+                </select>
+                <input id="quantity" placeholder="Quantity" type="number" />
+                <input id="price" placeholder="Price ($)" type="number" />
+                <div id="trade-cost" class="cost-preview"></div>
+                <button class="btn-primary" onclick="submitTrade()">Execute Trade</button>
+                <div id="trade-msg" class="trade-msg"></div>
+            </div>
+
+            <div class="card">
+                <h2>Portfolio Summary</h2>
+                <canvas id="portfolioChart"></canvas>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Price Chart</h2>
+            <div class="chart-controls">
+                <button class="btn-sm active-btn" onclick="showChart('AAPL')">AAPL</button>
+                <button class="btn-sm" onclick="showChart('GOOGL')">GOOGL</button>
+                <button class="btn-sm" onclick="showChart('TSLA')">TSLA</button>
+                <button class="btn-sm" onclick="showChart('MSFT')">MSFT</button>
+            </div>
+            <canvas id="priceChart"></canvas>
+        </div>
+
+        <div class="card">
+            <h2>Recent Trades</h2>
+            <div id="trades-list">Loading...</div>
+        </div>
     </div>
+
     <script src="api.js"></script>
 </body>
 </html>

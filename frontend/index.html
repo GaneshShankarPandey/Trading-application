@@ -1,21 +1,59 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
-    <title>Trade App</title>
+    <title>TradeApp - Dashboard</title>
     <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
-    <h1>Trade App</h1>
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="trades.html">Trades</a>
+    <nav class="navbar">
+        <div class="nav-brand">📈 TradeApp</div>
+        <div class="nav-links">
+            <a href="index.html" class="active">Dashboard</a>
+            <a href="trades.html">Trade</a>
+            <a href="history.html">History</a>
+        </div>
+        <button class="theme-toggle" onclick="toggleTheme()">🌙 Dark</button>
     </nav>
+
     <div class="container">
-        <h2>Welcome to the Trade App</h2>
-        <p>Click on Trades to view and add trades.</p>
-        <a href="trades.html" class="btn">Go to Trades</a>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span class="stat-label">💰 Balance</span>
+                <span class="stat-value" id="balance">Loading...</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">📊 Total Trades</span>
+                <span class="stat-value" id="total-trades">-</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">📈 Buy Orders</span>
+                <span class="stat-value green" id="buy-count">-</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">📉 Sell Orders</span>
+                <span class="stat-value red" id="sell-count">-</span>
+            </div>
+        </div>
+
+        <div class="cards-grid">
+            <div class="card">
+                <h2>Portfolio Growth</h2>
+                <canvas id="growthChart"></canvas>
+            </div>
+            <div class="card">
+                <h2>Buy vs Sell</h2>
+                <canvas id="donutChart"></canvas>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Recent Activity</h2>
+            <div id="trades-list">Loading...</div>
+        </div>
     </div>
+
     <script src="api.js"></script>
 </body>
 </html>

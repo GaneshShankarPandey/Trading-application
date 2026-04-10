@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <title>TradeApp - History</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">📈 TradeApp</div>
+        <div class="nav-links">
+            <a href="index.html">Dashboard</a>
+            <a href="trades.html">Trade</a>
+            <a href="history.html" class="active">History</a>
+        </div>
+        <button class="theme-toggle" onclick="toggleTheme()">🌙 Dark</button>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <h2>Trade History</h2>
+            <div class="filter-row">
+                <button class="btn-sm active-btn" onclick="filterTrades('all')">All</button>
+                <button class="btn-sm" onclick="filterTrades('buy')">Buy</button>
+                <button class="btn-sm" onclick="filterTrades('sell')">Sell</button>
+            </div>
+            <table class="trade-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Symbol</th>
+                        <th>Type</th>
+                        <th>Quantity</th>
+                        <th>Price</th>
+                        <th>Total</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody id="history-body">
+                    <tr><td colspan="7">Loading...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="api.js"></script>
+</body>
+</html>

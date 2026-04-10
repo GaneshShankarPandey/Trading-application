@@ -10,13 +10,20 @@ bool initDB(const std::string& path) {
         std::cerr << "Cannot open DB: " << sqlite3_errmsg(db);
         return false;
     }
-    const char* sql = "CREATE TABLE IF NOT EXISTS trades ("
-                      "id INTEGER PRIMARY KEY AUTOINCREMENT,"
-                      "symbol TEXT, type TEXT,"
-                      "quantity REAL, price REAL,"
-                      "timestamp TEXT);";
+    const char* sql1 = "CREATE TABLE IF NOT EXISTS trades ("
+                       "id INTEGER PRIMARY KEY AUTOINCREMENT,"
+                       "symbol TEXT, type TEXT,"
+                       "quantity REAL, price REAL,"
+                       "timestamp TEXT);";
+    const char* sql2 = "CREATE TABLE IF NOT EXISTS wallet ("
+                       "id INTEGER PRIMARY KEY CHECK (id=1),"
+                       "balance REAL NOT NULL DEFAULT 10000.0);";
+    const char* sql3 = "INSERT OR IGNORE INTO wallet (id, balance) VALUES (1, 10000.0);";
+
     char* err = nullptr;
-    sqlite3_exec(db, sql, nullptr, nullptr, &err);
+    sqlite3_exec(db, sql1, nullptr, nullptr, &err);
+    sqlite3_exec(db, sql2, nullptr, nullptr, &err);
+    sqlite3_exec(db, sql3, nullptr, nullptr, &err);
     return true;
 }
 
@@ -32,7 +39,7 @@ bool insertTrade(const Trade& t) {
 
 std::vector<Trade> getAllTrades() {
     std::vector<Trade> trades;
-    const char* sql = "SELECT * FROM trades;";
+    const char* sql = "SELECT * FROM trades ORDER BY id DESC;";
     sqlite3_exec(db, sql, [](void* data, int argc, char** argv, char**) {
         auto* v = (std::vector<Trade>*)data;
         Trade t;
@@ -46,4 +53,30 @@ std::vector<Trade> getAllTrades() {
         return 0;
     }, &trades, nullptr);
     return trades;
+}
+
+double getBalance() {
+    double balance = 0.0;
+    const char* sql = "SELECT balance FROM wallet WHERE id=1;";
+    sqlite3_exec(db, sql, [](void* data, int, char** argv, char**) {
+        *(double*)data = std::stod(argv[0]);
+        return 0;
+    }, &balance, nullptr);
+    return balance;
+}
+
+bool addMoney(double amount) {
+    std::string sql = "UPDATE wallet SET balance = balance + " + 
+                      std::to_string(amount) + " WHERE id=1;";
+    char* err = nullptr;
+    sqlite3_exec(db, sql.c_str(), nullptr, nullptr, &err);
+    return true;
+}
+
+bool deductMoney(double amount) {
+    std::string sql = "UPDATE wallet SET balance = balance - " + 
+                      std::to_string(amount) + " WHERE id=1;";
+    char* err = nullptr;
+    sqlite3_exec(db, sql.c_str(), nullptr, nullptr, &err);
+    return true;
 }

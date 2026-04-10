@@ -19,6 +19,7 @@ std::string getValue(const std::string& body, const std::string& key) {
 
 void registerRoutes(httplib::Server& svr) {
 
+    // GET all trades
     svr.Get("/trades", [](const httplib::Request&, httplib::Response& res) {
         auto trades = getAllTrades();
         std::ostringstream json;
@@ -38,6 +39,7 @@ void registerRoutes(httplib::Server& svr) {
         res.set_content(json.str(), "application/json");
     });
 
+    // POST new trade
     svr.Post("/trades", [](const httplib::Request& req, httplib::Response& res) {
         Trade t;
         t.symbol = getValue(req.body, "symbol");
@@ -45,12 +47,45 @@ void registerRoutes(httplib::Server& svr) {
         t.quantity = std::stod(getValue(req.body, "quantity"));
         t.price = std::stod(getValue(req.body, "price"));
         t.timestamp = getValue(req.body, "timestamp");
+
+        double cost = t.quantity * t.price;
+        double balance = getBalance();
+
+        if (t.type == "buy") {
+            if (balance < cost) {
+                res.set_header("Access-Control-Allow-Origin", "*");
+                res.status = 400;
+                res.set_content("{\"error\":\"Insufficient balance\"}", "application/json");
+                return;
+            }
+            deductMoney(cost);
+        } else {
+            addMoney(cost);
+        }
+
         insertTrade(t);
         res.set_header("Access-Control-Allow-Origin", "*");
         res.set_content("{\"status\":\"ok\"}", "application/json");
     });
 
-    svr.Options("/trades", [](const httplib::Request&, httplib::Response& res) {
+    // GET balance
+    svr.Get("/balance", [](const httplib::Request&, httplib::Response& res) {
+        double balance = getBalance();
+        res.set_header("Access-Control-Allow-Origin", "*");
+        res.set_content("{\"balance\":" + std::to_string(balance) + "}", "application/json");
+    });
+
+    // POST add money
+    svr.Post("/balance/add", [](const httplib::Request& req, httplib::Response& res) {
+        double amount = std::stod(getValue(req.body, "amount"));
+        addMoney(amount);
+        double newBalance = getBalance();
+        res.set_header("Access-Control-Allow-Origin", "*");
+        res.set_content("{\"balance\":" + std::to_string(newBalance) + "}", "application/json");
+    });
+
+    // OPTIONS for CORS
+    svr.Options(".*", [](const httplib::Request&, httplib::Response& res) {
         res.set_header("Access-Control-Allow-Origin", "*");
         res.set_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
         res.set_header("Access-Control-Allow-Headers", "Content-Type");
