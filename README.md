@@ -12,7 +12,8 @@ A full-stack trading application built with C++ backend and HTML/CSS/JS frontend
 ## 📁 Project Structure
 
 ## 🌐 Live Preview URL
-Open the app in browser after starting the server:
+Open the app in browser after starting the server: 
+http://127.0.0.1:5500/frontend/index.html
 
 ## ▶️ Quick Start Commands
 Every time you want to run the app, open Command Prompt and run:
