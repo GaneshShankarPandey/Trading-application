@@ -10,3 +10,18 @@ A full-stack trading application built with C++ backend and HTML/CSS/JS frontend
 - **Build**: CMake + MinGW
 
 ## 📁 Project Structure
+
+## 🌐 Live Preview URL
+Open the app in browser after starting the server:
+
+## ▶️ Quick Start Commands
+Every time you want to run the app, open Command Prompt and run:
+```bash
+cd C:\trade-app\backend
+build\trade-app.exe
+```
+Keep this window open while using the app.
+
+Then open VS Code → right-click `frontend/index.html` → **Open with Live Server**
+
+## 🔗 GitHub Repository
